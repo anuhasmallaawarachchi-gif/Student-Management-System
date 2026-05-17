@@ -1,0 +1,99 @@
+from abc import ABC, abstractmethod
+
+class person:
+
+    def __init__(self,name,age,email):
+        self.name =name 
+        self.age =age 
+        self.email =email 
+
+    def showDetails(self):
+    
+        print("Name :",self.name)
+        print("Age :",self.age)
+
+ 
+class Student(person):
+
+    def __init__(self,name,age,studentID,Gpa,email):
+
+        super().__init__(name, age,email)
+        self.studentID = studentID
+
+  
+        self.__Gpa = Gpa 
+
+
+    def getGpa(self):
+        return self.__Gpa 
+
+    def setGpa(self,newGpa):
+
+        if newGpa >= 0 and newGpa <= 4:
+            self.__Gpa = newGpa 
+        else:
+            print("Invalid Gpa") 
+
+    def study(self):
+        print(self.name, "is studying")
+
+
+ 
+
+class Staff(ABC): 
+
+    @abstractmethod
+    def staffwork(self):
+        pass 
+
+
+
+class lecturer(person, Staff):
+
+    def __init__(self,name,age,subjects,salary,email):
+
+        person.__init__(self,name,age,email)
+
+        self.subject = subjects 
+
+         
+        self.__salary = salary 
+
+    def getSalary(self):
+        return self.__salary
+
+
+    def setSalary(self, newSalary):
+
+        if newSalary > 0:
+            self.__salary = newSalary 
+        else:
+            print("Invalid salary")
+
+               
+    def staffwork(self):
+        print(self.name, "is teaching", self.subject) 
+
+
+s1 = Student("Anuhas",4.0,17,"HND",42788)
+
+l1 = lecturer("Luth",30,"Python",300000,"luthisabot@gmail.com")
+
+print("student")
+
+s1.showDetails()
+
+print("student ID :", s1.studentID)
+
+
+
+print("Gpa :", s1.getGpa())
+
+s1.study()
+
+print("\n -----lecture-----")
+
+l1.showDetails()
+l1.setSalary(400000)
+print("salary :", l1.getSalary())
+l1.staffwork()
